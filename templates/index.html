@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Listings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="logo">(Logo)</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Settings</a>
+            <a href="#" id="add-btn">+</a>
+        </div>
+    </nav>
+
+    <!-- Main Page Content -->
+    <main class="container">
+        <h2>Your Listings</h2>
+        
+        <div class="listings-container" id="listings-container">
+            
+            <!-- Loop through listings provided by Flask -->
+            <!-- If the list is empty, it shows nothing initially -->
+            {% for listing in listings %}
+            <div class="listing-card">
+                <div class="listing-image">
+                    {% if listing.image_url %}
+                        <img src="{{ listing.image_url }}" alt="Car">
+                    {% else %}
+                        (picture<br>of<br>car)
+                    {% endif %}
+                </div>
+                
+                <div class="listing-info">
+                    <span>{{ listing.year }} {{ listing.make }} {{ listing.model }}</span>
+                </div>
+                
+                <div class="listing-value">
+                    <div>Estimated Range: ${{ listing.lower }} - ${{ listing.upper }}</div>
+                    <div>Median Value: ${{ listing.price }}</div>
+                </div>
+                
+                <div class="action-buttons">
+                    <!-- Triangle More Info Button - Passes specific car data to JS -->
+                    <button class="more-info-btn" onclick="openInfoModal('{{ listing.year }} {{ listing.make }} {{ listing.model }}', '{{ listing.mileage }}', '{{ listing.engine_volume }}', '{{ listing.airbags }}', '{{ listing.gear_box }}', '{{ listing.fuel_type }}', '{{ listing.leather }}')">
+                        <svg width="35" height="45" viewBox="0 0 35 45">
+                            <polygon points="0,0 35,22.5 0,45" style="fill:none;stroke:black;stroke-width:1" />
+                        </svg>
+                    </button>
+                    <!-- Delete Button -->
+                    <button class="delete-btn" onclick="this.closest('.listing-card').remove()">Delete</button>
+                </div>
+            </div>
+            {% endfor %}
+            
+        </div>
+    </main>
+
+    <!-- ADD LISTING MODAL -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAddModal()">&times;</span>
+            <h2 style="font-size: 20px; margin-bottom: 5px;">🚗 AI Used Car Appraiser</h2>
+            <p style="font-size: 14px; margin-bottom: 20px; color: #555;">Enter the vehicle details to get a machine-learning powered valuation.</p>
+            
+            <!-- Added enctype for image uploads -->
+            <form method="POST" enctype="multipart/form-data"> 
+                <!-- New Image Upload Field -->
+                <div class="form-group"> 
+                    <label>Upload Car Image (Optional)</label> 
+                    <input type="file" name="car_image" accept="image/*">
+                </div>
+
+                <div class="form-group"> 
+                    <label>Production Year</label> 
+                    <input type="number" name="prod_year" min="1990" max="2026" placeholder="e.g. 2015" required>
+                </div> 
+                <div class="form-group"> 
+                    <label>Manufacturer (Make)</label> 
+                    <select name="manufacturer" required> 
+                        <option value="" disabled selected>Select a Make...</option> 
+                        <option value="ACURA">Acura</option> 
+                        <option value="HONDA">Honda</option> 
+                        <option value="TOYOTA">Toyota</option> 
+                        <option value="BMW">BMW</option> 
+                        <option value="MERCEDES-BENZ">Mercedes-Benz</option> 
+                        <option value="FORD">Ford</option> 
+                        <option value="CHEVROLET">Chevrolet</option> 
+                        <option value="OTHER">Other</option> 
+                    </select> 
+                </div> 
+                <div class="form-group"> 
+                    <label>Car Model</label> 
+                    <input type="text" name="car_model" placeholder="e.g. Camry, MDX, Civic" required> 
+                </div> 
+                <div class="form-group">
+                    <label>Mileage (miles)</label> 
+                    <input type="number" name="mileage" min="0" placeholder="e.g. 80000" required>
+                </div> 
+                <div class="form-group"> 
+                    <label>Engine Volume (Liters)</label> 
+                    <input type="number" name="engine_volume" step="0.1" min="1.0" max="8.0" placeholder="e.g. 3.5" required> 
+                </div> 
+                <div class="form-group">
+                    <label>Airbags</label> 
+                    <input type="number" name="airbags" min="0" max="16" placeholder="e.g. 6" required>
+                </div> 
+                <div class="form-group"> 
+                    <label>Gearbox Type</label> 
+                    <select name="gear_box" required> 
+                        <option value="" disabled selected>Select Gearbox...</option> 
+                        <option value="Automatic">Automatic</option> 
+                        <option value="Tiptronic">Tiptronic</option> 
+                        <option value="Manual">Manual</option> 
+                        <option value="Variator">Variator</option> 
+                    </select> 
+                </div> 
+                <div class="form-group"> 
+                    <label>Fuel Type</label> 
+                    <select name="fuel_type" required> 
+                        <option value="" disabled selected>Select Fuel Type...</option> 
+                        <option value="Petrol">Petrol</option> 
+                        <option value="Diesel">Diesel</option> 
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="LPG">LPG</option> 
+                    </select> 
+                </div> 
+                <div class="form-group"> 
+                    <label>Leather Interior?</label>
+                    <select name="leather" required> 
+                        <option value="" disabled selected>Select Option...</option> 
+                        <option value="Yes">Yes</option> 
+                        <option value="No">No</option> 
+                    </select> 
+                </div> 
+                <button type="submit" class="submit-btn">💰 Calculate AI Appraisal</button> 
+            </form>
+        </div>
+    </div>
+
+    <!-- INFO POPUP MODAL -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeInfoModal()">&times;</span>
+            <h3 id="popup-title">Car Information</h3>
+            <div class="info-list">
+                <div><strong>Mileage:</strong> <span id="popup-mileage"></span></div>
+                <div><strong>Engine Volume:</strong> <span id="popup-engine"></span> L</div>
+                <div><strong>Airbags:</strong> <span id="popup-airbags"></span></div>
+                <div><strong>Gearbox:</strong> <span id="popup-gearbox"></span></div>
+                <div><strong>Fuel Type:</strong> <span id="popup-fuel"></span></div>
+                <div><strong>Leather Interior:</strong> <span id="popup-leather"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const infoModal = document.getElementById("infoModal");
+        const addModal = document.getElementById("addModal");
+        const addBtn = document.getElementById("add-btn");
+
+        // Open the "Add Listing" form modal
+        addBtn.addEventListener('click', function(event) {
+            event.preventDefault();
+            addModal.style.display = "block";
+        });
+
+        // Open Info Modal and populate data
+        function openInfoModal(title, mileage, engine, airbags, gearbox, fuel, leather) {
+            document.getElementById('popup-title').innerText = title + " Specs";
+            document.getElementById('popup-mileage').innerText = mileage.toLocaleString();
+            document.getElementById('popup-engine').innerText = engine;
+            document.getElementById('popup-airbags').innerText = airbags;
+            document.getElementById('popup-gearbox').innerText = gearbox;
+            document.getElementById('popup-fuel').innerText = fuel;
+            document.getElementById('popup-leather').innerText = leather;
+            
+            infoModal.style.display = "block";
+        }
+
+        // Close the modals
+        function closeInfoModal() {
+            infoModal.style.display = "none";
+        }
+
+        function closeAddModal() {
+            addModal.style.display = "none";
+        }
+
+        // Close on background click
+        window.onclick = function(event) {
+            if (event.target == infoModal) {
+                infoModal.style.display = "none";
+            }
+            if (event.target == addModal) {
+                addModal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

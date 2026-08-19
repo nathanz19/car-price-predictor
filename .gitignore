@@ -1,0 +1,2 @@
+ml/models/*.pkl
+ml/data/*.csv

@@ -1,0 +1,11 @@
+run docker
+docker run --rm -v "$(pwd)":/app car-predictor
+
+delete this project from docker
+docker rmi car-predictor
+
+clean up unused docker space
+docker system prune -a --volumes
+
+xg boost
+docker run --rm -v "$(pwd)":/app car-predictor sh -c "pip install xgboost && python ml/train_models.py"
