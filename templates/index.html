@@ -10,10 +10,10 @@
 
     <!-- Navigation Header -->
     <nav class="navbar">
-        <div class="logo">(Logo)</div>
+        <a class="logo" href="#">CarPredict</a>
         <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Settings</a>
+            <a href="#">HOME</a>
+            <a href="#">SETTINGS</a>
             <a href="#" id="add-btn">+</a>
         </div>
     </nav>
@@ -65,23 +65,22 @@
     <div id="addModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeAddModal()">&times;</span>
-            <h2 style="font-size: 20px; margin-bottom: 5px;">🚗 AI Used Car Appraiser</h2>
-            <p style="font-size: 14px; margin-bottom: 20px; color: #555;">Enter the vehicle details to get a machine-learning powered valuation.</p>
+            <h2 style="font-size: 20px; margin-bottom: 20px; font-weight: bold;">Add Your Car Listing</h2>
             
             <!-- Added enctype for image uploads -->
             <form method="POST" enctype="multipart/form-data"> 
                 <!-- New Image Upload Field -->
                 <div class="form-group"> 
-                    <label>Upload Car Image (Optional)</label> 
+                    <label>Upload Car Image</label> 
                     <input type="file" name="car_image" accept="image/*">
                 </div>
 
                 <div class="form-group"> 
-                    <label>Production Year</label> 
+                    <label>Production Year*</label> 
                     <input type="number" name="prod_year" min="1990" max="2026" placeholder="e.g. 2015" required>
                 </div> 
                 <div class="form-group"> 
-                    <label>Manufacturer (Make)</label> 
+                    <label>Manufacturer (Make)*</label> 
                     <select name="manufacturer" required> 
                         <option value="" disabled selected>Select a Make...</option> 
                         <option value="ACURA">Acura</option> 
@@ -95,23 +94,23 @@
                     </select> 
                 </div> 
                 <div class="form-group"> 
-                    <label>Car Model</label> 
-                    <input type="text" name="car_model" placeholder="e.g. Camry, MDX, Civic" required> 
+                    <label>Car Model*</label> 
+                    <input type="text" name="car_model" placeholder="e.g. Camry, Prius, Civic" required> 
                 </div> 
                 <div class="form-group">
-                    <label>Mileage (miles)</label> 
+                    <label>Mileage (miles)*</label> 
                     <input type="number" name="mileage" min="0" placeholder="e.g. 80000" required>
                 </div> 
                 <div class="form-group"> 
-                    <label>Engine Volume (Liters)</label> 
+                    <label>Engine Volume (Liters)*</label> 
                     <input type="number" name="engine_volume" step="0.1" min="1.0" max="8.0" placeholder="e.g. 3.5" required> 
                 </div> 
                 <div class="form-group">
-                    <label>Airbags</label> 
+                    <label>Airbags*</label> 
                     <input type="number" name="airbags" min="0" max="16" placeholder="e.g. 6" required>
                 </div> 
                 <div class="form-group"> 
-                    <label>Gearbox Type</label> 
+                    <label>Gearbox Type*</label> 
                     <select name="gear_box" required> 
                         <option value="" disabled selected>Select Gearbox...</option> 
                         <option value="Automatic">Automatic</option> 
@@ -121,7 +120,7 @@
                     </select> 
                 </div> 
                 <div class="form-group"> 
-                    <label>Fuel Type</label> 
+                    <label>Fuel Type*</label> 
                     <select name="fuel_type" required> 
                         <option value="" disabled selected>Select Fuel Type...</option> 
                         <option value="Petrol">Petrol</option> 
@@ -131,14 +130,14 @@
                     </select> 
                 </div> 
                 <div class="form-group"> 
-                    <label>Leather Interior?</label>
+                    <label>Leather Interior*</label>
                     <select name="leather" required> 
                         <option value="" disabled selected>Select Option...</option> 
                         <option value="Yes">Yes</option> 
                         <option value="No">No</option> 
                     </select> 
                 </div> 
-                <button type="submit" class="submit-btn">💰 Calculate AI Appraisal</button> 
+                <button type="submit" class="submit-btn">CALCULATE</button> 
             </form>
         </div>
     </div>

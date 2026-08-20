@@ -3,7 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Neuton', serif;
 }
 
 /* Navigation Bar */
@@ -12,11 +12,16 @@
     justify-content: space-between;
     align-items: center;
     padding: 15px 40px;
-    border-bottom: 1px solid #000;
+    border-bottom: 1px;
+    background-color: #f3ecec;
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 40px;
+    font-family: "Brush Script MT", cursive;
+    font-weight: bold;
+    text-decoration: none;
+    color: #aa1818;
 }
 
 .nav-links {
@@ -28,7 +33,8 @@
 .nav-links a {
     text-decoration: none;
     color: #000;
-    font-size: 18px;
+    font-size: 20px;
+    font-weight: bold;
 }
 
 /* Main Content Container */
@@ -45,7 +51,7 @@ h2 {
 
 /* Outer box for all listings */
 .listings-container {
-    border: 1px solid #000;
+    border: 1px;
     padding: 20px;
     min-height: 400px; 
 }
